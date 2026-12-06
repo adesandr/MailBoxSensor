@@ -1,0 +1,21 @@
+dependencies:
+  idf:
+    source:
+      type: idf
+    version: 6.1.0
+  pkolt/vl53l0x:
+    component_hash: 691a1bad67092302d699114ba943e5ee523f6ffbe708a69bb62c7583a74be622
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=6.0'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 1.0.0
+direct_dependencies:
+- idf
+- pkolt/vl53l0x
+manifest_hash: ee905118e08cf20b4a3c84d1ede7153f8ef82f9ce485cb28425391caa94ef34d
+target: esp32
+version: 3.0.0

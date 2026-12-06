@@ -1,0 +1,9 @@
+## Configuration File for dependencies new ESP-IDF Component Manager
+dependencies:
+  # ESP-IDF minimu version
+  idf:
+    version : ">=6.0.0"
+
+  # VL53L0X driver compatible with the new I2C driver (I2C_master)
+  pkolt/vl53l0x:
+    version: "^1.0.0"
