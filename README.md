@@ -10,13 +10,13 @@ For Initializing the system, the ESP32 wakes up more frequently to measure the d
 
 The ESP32 uses the VL53L0X sensor to measure the distance, with a mediane filter to stabilize the readings.
  
-If you not use a Lolin D32 board, and if you want measure the battery voltage, you must use a voltage divider circuit
+If you not use a **Lolin wemos D32 board**, and if you want measure the battery voltage, you must use a voltage divider circuit
 to reduce the battery voltage to a level that can be read by the ESP32 ADC pin (two resistors in series, for example 100k and 100k,
 to divide the voltage by 2).
  
-Components : Lolin ESP32 D32 (with an MDE6211 regulator with a low deep sleep current between 30 µA and 50 µA)
-             Module VL53L0X with XSHUT pin connected to GPIO 4
-             Batterie NCR18650PF 2900 mAh
-             smtp.orange.fr:465 (you can use your own provider)
-             Measuring Battery Voltage with a Voltage Divider Circuit 100k/100k (included into Lolin ESP32 D32 model
-             pkolt/vL530LX library for VL53L0X sensor
+Components : * Lolin wemos ESP32 D32 (with an MDE6211 regulator with a low deep sleep current between 30 µA and 50 µA)
+             * Module VL53L0X with XSHUT pin connected to GPIO 4
+             * Batterie NCR18650PF 2900 mAh
+             * smtp.orange.fr:465 (you can use your own smtp provider)
+             * Measuring Battery Voltage with a Voltage Divider Circuit 100k/100k (included into Lolin ESP32 D32 model
+             * pkolt/vL530LX library for VL53L0X sensor

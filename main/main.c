@@ -7,7 +7,7 @@
  *        if no mail has been sent previously to check if the ESP32 is still alive. The ESP32 is powered by a 2900 mAh battery 
  *        and is designed to operate for several months without recharging.
  *        For Initializing the system, the ESP32 wakes up more frequently to measure the distance and determine the empty letterbox distance.
- *        he ESP32 uses the VL53L0X sensor to measure the distance, with a mediane filter to stabilize the readings.
+ *        The ESP32 uses the VL53L0X sensor to measure the distance, with a mediane filter to stabilize the readings.
  *        If you not use a Lolin D32 board, and if you want measure the battery voltage, you must use a voltage divider circuit
  *        to reduce the battery voltage to a level that can be read by the ESP32 ADC pin (two resistors in series, for example 100k and 100k,
  *        to divide the voltage by 2).
@@ -79,7 +79,7 @@ void app_main(void)
                 wakeup_period_minutes = (uint64_t)WAKEUP_PERIOD_MINUTES_NORMAL;
                 ESP_LOGW(TAG,"Mesure stabilisée durant l'initialisation : distance_boite_vide_mm = %d mm",distance_boite_vide_mm);
             }
-            
+
         }
         else
             ESP_LOGE(TAG, "Erreur lors de la mesure de distance durant l'initialisation");
