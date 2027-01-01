@@ -2,13 +2,20 @@
  * @file main.c
  * @author Alain Désandré
  * @date November 22th 2026
- * @brief This project is designed to wake up the ESP32 from deep sleep 24h, connect to Wi-Fi, 
- *        synchronize time using SNTP, and send an email via SMTP.
+ * @brief This project is designed to survey a letterbox : wake up the ESP32 from deep sleep each 24h, connect to Wi-Fi, 
+ *        synchronize time using SNTP, and send an email via SMTP if a postmail is detected. A mail is also sent each 15 reboot
+ *        if no mail has been sent previously to check if the ESP32 is still alive. The ESP32 is powered by a 2900 mAh battery 
+ *        and is designed to operate for several months without recharging.
+ *        For Initializing the system, the ESP32 wakes up more frequently to measure the distance and determine the empty letterbox distance.
+ *        he ESP32 uses the VL53L0X sensor to measure the distance, with a mediane filter to stabilize the readings.
+ *        If you not use a Lolin D32 board, and if you want measure the battery voltage, you must use a voltage divider circuit
+ *        to reduce the battery voltage to a level that can be read by the ESP32 ADC pin (two resistors in series, for example 100k and 100k,
+ *        to divide the voltage by 2).
  *        Components : Lolin ESP32 D32 (with an MDE6211 regulator with a low deep sleep current between 30 µA and 50 µA)
  *                     Module VL53L0X with XSHUT pin connected to GPIO 4
  *                     Batterie NCR18650PF 2900 mAh
  *                     smtp.orange.fr:465
- *                     Measuring Battery Voltage with a Voltage Divider Circuit 100k/100k (included into Lolin ESP32 D32)
+ *                     Measuring Battery Voltage with a Voltage Divider Circuit 100k/100k (included into Lolin ESP32 D32 model
  *                     pkolt/vL530LX library for VL53L0X sensor
  * 
  */
@@ -72,13 +79,17 @@ void app_main(void)
                 wakeup_period_minutes = (uint64_t)WAKEUP_PERIOD_MINUTES_NORMAL;
                 ESP_LOGW(TAG,"Mesure stabilisée durant l'initialisation : distance_boite_vide_mm = %d mm",distance_boite_vide_mm);
             }
-        } else
+            
+        }
+        else
             ESP_LOGE(TAG, "Erreur lors de la mesure de distance durant l'initialisation");
     }
 
     /*---- Normal mode----*/
     else
     {
+        ESP_LOGI(TAG,"Mode normal : distance_boite_vide_mm = %d mm",distance_boite_vide_mm);
+
         /*--- 3° measure distance with VL53L0X sensor ---*/
         if (vl53l0x_mesure_distance(&derniere_distance_mesuree_mm)) {
             
@@ -127,7 +138,7 @@ void app_main(void)
                            distance_boite_vide_mm,
                            courrier_deja_signale,
                            reboot_counter);
-                           
+
             ESP_LOGI(TAG,"Mail sent");
 
             }

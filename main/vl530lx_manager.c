@@ -55,7 +55,7 @@ static bool mesurer_distance_mediane(vl53l0x_handle_t sensor, uint16_t *out_mm) 
     for (int i = 0; i<15 && i < FILTER_SAMPLES; i++) {
         vl53l0x_data_t data;
         if(vl53l0x_single_measure(sensor, &data) == ESP_OK) {
-            ESP_LOGI(TAG, "Mesure %d: Distance = %d mm, Statut = %d, Signal_rate = %f, Ambiant_rate = %f, spads = %u", i+1, data.distance_mm, data.range_status, data.signal_rate_mcps, data.ambient_rate_mcps, data.effective_spad_count);
+            ESP_LOGI(TAG, "Mesure %d: Distance = %d mm, Statut = %d, Signal_rate = %f, Ambiant_rate = %f, spads = %f", i+1, data.distance_mm, data.range_status, data.signal_rate_mcps, data.ambient_rate_mcps, data.effective_spad_count);
             if(data.range_status == 0 && data.distance_mm > 30 && data.distance_mm < 1000) {  
                 samples[valid++] = data.distance_mm;
             }
@@ -88,7 +88,7 @@ bool detect_if_mail_to_send(uint16_t distance_boite_vide_mm, uint16_t distance_m
         mail_to_send = true; // On indique qu'un mail doit être envoyé
         }   
     else if(difference < (THRESHOLD_DISTANCE_MM / 2) && (*courrier_deja_signale)) {
-        ESP_LOGI(TAG, "Boîte aux lettres vide. Différence : %d mm", difference);
+        ESP_LOGW(TAG, "Boîte aux lettres vide. Différence : %d mm", difference);
         *courrier_deja_signale = false; // On réinitialise le signalement si la boîte est vide
         }
 

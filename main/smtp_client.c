@@ -104,7 +104,7 @@ void smtp_send_mail(float battery_voltage, uint16_t derniere_distance_mesuree_mm
     smtp_send_cmd(tls, "DATA\r\n", buf, sizeof(buf));
 
     // 6. Message headers and body (ended with \r\n.\r\n)
-    static char email_body[400];
+    static char email_body[450];
     snprintf(email_body, sizeof(email_body),
         "From: \"ESP32\" <" SENDER_EMAIL ">\r\n"
         "To: <" RECIPIENT ">\r\n"

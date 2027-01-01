@@ -3,6 +3,12 @@
  * @author Alain Désandré
  * @date November 29th 2026
  * @brief Header file for the VL53L0X sensor manager
+ *        To determine VL53L0X_CALIBRATION_OFFSET_UM, you can use a ruler to measure the distance from the sensor to a flat
+ *        white and mate surface and then compare it with the distance reported by the sensor. 
+ *        The difference between these two measurements will give you the offset value in micrometers (µm). 
+ *        For example, if the ruler shows 100 mm and the sensor reports 95 mm, the offset would be 5 mm or 5000 µm. 
+ *        Adjust this value based on your specific setup and calibration needs.
+ *        ST recommends performing the calibration at a known distance, commonly 100 mm, to ensure accurate measurements.
  * 
  */
 #ifndef VL53L0X_MANAGER_H
@@ -19,10 +25,9 @@
 #define NB_SAMPLES_STABLES_INIT 10      // Number of stable samples required during initialization  
 #define THRESHOLD_DISTANCE_INIT_MM  4   // Threshold distance in millimeters for initialization
 
-#define VL53L0X_CALIBRATION_OFFSET_UM 15000
+#define VL53L0X_CALIBRATION_OFFSET_UM  42000 // 42 mm offset in micrometers. Change this value based on your specific setup and calibration needs.
 #define VL53L0X_CALIBRATION_XTALK_MCPS 0.0
-#define VL53L0X_CALIBRATION_REF_SPAD \
-    &(vl53l0x_ref_spad_calibration_t){ \
+#define VL53L0X_CALIBRATION_REF_SPAD &(vl53l0x_ref_spad_calibration_t){ \
         .count = 3, \
         .is_aperture = true \
     }

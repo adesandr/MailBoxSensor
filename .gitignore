@@ -77,5 +77,6 @@ Desktop.ini
 *.suo       # Visual Studio Solution User Options
 *.sln.docstates # Visual Studio
 
-# config_secrets not publish
+# config_secrets and doc/_Tests not publish
 config_secrets.h
+doc/_Tests/
