@@ -28,6 +28,6 @@
 
 #define WAKEUP_PERIOD_MINUTES_INIT 1                        // 1 minute recommended during Init Phase
 #define WAKEUP_PERIOD_MINUTES_NORMAL 1440                   // 1440 minutes = 1 day recommended during Normal Phase to reduce consumption   
-#define NB_REBOOT_WITHOUT_MAIL 10                           // each 10 day, a mail is sent to check if the ESP32 is still alive. This is to avoid the case where the ESP32 is stuck in a loop and does not send any mail.   
+#define NB_REBOOT_WITHOUT_MAIL 15                           // each 15 day, a mail is sent to check if the ESP32 is still alive. This is to avoid the case where the ESP32 is stuck in a loop and does not send any mail.   
 
 #endif
